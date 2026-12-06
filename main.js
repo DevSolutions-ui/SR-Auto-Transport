@@ -1,0 +1,35 @@
+(function(){
+var $=function(i){return document.getElementById(i)};
+// typing headline
+var words=['coast to coast.','safe and on time.','one load at a time.'],wi=0,ci=0,del=false,t=$('type');
+function tick(){var w=words[wi];t.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(tick,1400)}else if(del&&ci>0)ci--;else{del=false;wi=(wi+1)%words.length}setTimeout(tick,del?40:80)}tick();
+// marquee
+var s='GENERAL FREIGHT  ★  MOTOR VEHICLES  ★  HAZMAT AUTHORIZED  ★  $1M INSURED  ★  0 CRASHES  ★  ',m=$('mq');m.textContent=s+s+s+s;
+// reveal + counters
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=e.target.querySelector&&e.target.querySelector('b[data-n]');if(b&&!b.d){b.d=1;count(b)}io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+function count(b){var n=+b.dataset.n,p=b.dataset.p||'',sf=b.dataset.s||'',st=null;function f(ts){st=st||ts;var k=Math.min((ts-st)/1500,1);b.textContent=p+Math.round(n*k).toLocaleString('en-US')+sf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+// chatbot
+var chat=$('chat'),msgs=$('msgs'),btn=$('chatBtn'),pop=$('pop'),opened=false,started=false,intro=false;
+function beep(){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();setTimeout(function(){o.stop()},180)}catch(e){}}
+function add(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+var kb=[['ifta','Our IFTA mileage page estimates trip miles and fuel by state. Open it from the menu.'],['rate','Use the Rate checker page to test any load offer: it shows rate per mile, fuel cost and net profit.'],['privacy','Our Privacy policy page explains how we handle your information.'],['about','SR Auto Transport Corp is a Tennessee-based interstate carrier led by owner Steven K. Robelia.'],['quote','For a quote, call (731) 733-3446 or use the Quote page. Share pickup, drop-off and freight type.'],['insur','We carry $1,000,000 primary BI&PD liability coverage.'],['safe','Our record is clean: 0.0% out-of-service rates and no crashes in the last 24 months.'],['hazmat','Yes, we are HazMat authorized.'],['fleet','We run a 2021 International tractor with a 2017 semi trailer and a CDL driver.'],['where','We are at 806 E White Oak St, Decaturville, TN 38329.'],['contact','Phone (731) 733-3446, email SRAUTOTRANSPORT1@YAHOO.COM. Owner: Steven K. Robelia.'],['phone','Call us at (731) 733-3446.'],['dot','USDOT 4548612 and MC 1806129. Common authority is active.'],['mc','USDOT 4548612 and MC 1806129. Common authority is active.'],['haul','We haul general freight, motor vehicles and HazMat across the interstate system.'],['cargo','We haul general freight, motor vehicles and HazMat.'],['service','We haul general freight, motor vehicles and HazMat across the interstate system.']];
+var opts=['Request a quote','Rate checker','IFTA mileage','Insurance','Contact'];
+var INTRO='I am the live chat assistant for SR Auto Transport Corp, a Tennessee-based interstate carrier (USDOT 4548612, MC 1806129). We haul general freight, motor vehicles and HazMat, with $1,000,000 liability insurance and a clean safety record.';
+function qr(list){var q=$('qr');q.innerHTML='';list.forEach(function(o){var b=document.createElement('button');b.textContent=o;b.onclick=function(){send(o)};q.appendChild(b)})}
+function reply(l){for(var i=0;i<kb.length;i++)if(l.indexOf(kb[i][0])>-1)return kb[i][1];return ''}
+function bot(t,d){setTimeout(function(){add(t,'bot')},d)}
+function send(t){add(t,'me');$('qr').innerHTML='';var l=t.toLowerCase(),hit=reply(l),greet=/^(hi|hello|hey|salam|assalam|good|fine|great|ok|okay|i am|i'm|im |not bad|well|how are|thanks|thank)/.test(l);
+if(!intro&&(greet||!hit)){intro=true;bot('I am doing well, thank you for asking! '+INTRO,600);bot('How may I help you today?',1500);setTimeout(function(){qr(opts)},1600);return}
+intro=true;
+if(hit){bot(hit,600);bot('How else may I assist you?',1500)}
+else if(greet){bot('Happy to help! How may I assist you?',600)}
+else{bot('Thank you. For the fastest answer, please call Steven at (731) 733-3446 or send a request on our Quote page.',600);bot('Is there anything else I can help you with?',1500)}
+setTimeout(function(){qr(opts)},1600)}
+function open(){chat.classList.add('open');pop.style.display='none';$('dot').style.display='none';btn.classList.remove('ring');opened=true;if(!started){started=true;add('Hello and welcome to SR Auto Transport! How are you today?','bot');setTimeout(function(){add('How may I assist you?','bot');qr(['I am good, thanks','Request a quote','IFTA mileage','Contact'])},700)}}
+btn.onclick=function(){chat.classList.contains('open')?chat.classList.remove('open'):open()};$('x').onclick=function(){chat.classList.remove('open')};
+$('cf').onsubmit=function(e){e.preventDefault();var v=$('ci').value.trim();if(v){send(v);$('ci').value=''}};
+setTimeout(function(){if(opened)return;btn.classList.add('ring');pop.textContent='How are you doing today?';pop.style.display='block';beep();try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}},3500);
+setTimeout(function(){if(!opened)pop.style.display='none'},22000);
+pop.onclick=open;
+})();
