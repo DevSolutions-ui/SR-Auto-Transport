@@ -6,8 +6,9 @@ function tick(){var w=words[wi];t.textContent=w.slice(0,ci);if(!del&&ci<w.length
 // marquee
 var s='GENERAL FREIGHT  ★  MOTOR VEHICLES  ★  HAZMAT AUTHORIZED  ★  $1M INSURED  ★  0 CRASHES  ★  ',m=$('mq');m.textContent=s+s+s+s;
 // reveal + counters
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=e.target.querySelector&&e.target.querySelector('b[data-n]');if(b&&!b.d){b.d=1;count(b)}io.unobserve(e.target)}})},{threshold:.2});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=e.target.querySelector&&e.target.querySelector('b[data-n]');if(b&&!b.d){b.d=1;count(b)}io.unobserve(e.target)}})},{threshold:.05});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(e){if(e.offsetParent!==null)e.classList.add('in')})},3000);
 function count(b){var n=+b.dataset.n,p=b.dataset.p||'',sf=b.dataset.s||'',st=null;function f(ts){st=st||ts;var k=Math.min((ts-st)/1500,1);b.textContent=p+Math.round(n*k).toLocaleString('en-US')+sf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 // chatbot
 var chat=$('chat'),msgs=$('msgs'),btn=$('chatBtn'),pop=$('pop'),opened=false,started=false,intro=false;
