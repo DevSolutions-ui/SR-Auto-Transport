@@ -1,53 +1,74 @@
 (function(){
-var CT="Albuquerque,NM,35.08,-106.65|Atlanta,GA,33.75,-84.39|Austin,TX,30.27,-97.74|Baltimore,MD,39.29,-76.61|Baton Rouge,LA,30.45,-91.15|Billings,MT,45.78,-108.5|Birmingham,AL,33.52,-86.8|Boise,ID,43.62,-116.2|Boston,MA,42.36,-71.06|Buffalo,NY,42.89,-78.88|Burlington,VT,44.48,-73.21|Charleston,WV,38.35,-81.63|Charlotte,NC,35.23,-80.84|Cheyenne,WY,41.14,-104.82|Chicago,IL,41.88,-87.63|Cincinnati,OH,39.1,-84.51|Cleveland,OH,41.5,-81.69|Columbia,SC,34,-81.03|Columbus,OH,39.96,-83|Dallas,TX,32.78,-96.8|Decaturville,TN,35.59,-88.12|Denver,CO,39.74,-104.99|Des Moines,IA,41.59,-93.62|Detroit,MI,42.33,-83.05|El Paso,TX,31.76,-106.49|Fargo,ND,46.88,-96.79|Hartford,CT,41.76,-72.67|Houston,TX,29.76,-95.37|Indianapolis,IN,39.77,-86.16|Jackson,MS,32.3,-90.18|Jacksonville,FL,30.33,-81.66|Kansas City,MO,39.1,-94.58|Knoxville,TN,35.96,-83.92|Las Vegas,NV,36.17,-115.14|Little Rock,AR,34.75,-92.29|Los Angeles,CA,34.05,-118.24|Louisville,KY,38.25,-85.76|Manchester,NH,43,-71.45|Memphis,TN,35.15,-90.05|Miami,FL,25.76,-80.19|Milwaukee,WI,43.04,-87.91|Minneapolis,MN,44.98,-93.27|Mobile,AL,30.69,-88.04|Nashville,TN,36.16,-86.78|New Orleans,LA,29.95,-90.07|New York,NY,40.71,-74.01|Newark,NJ,40.74,-74.17|Oklahoma City,OK,35.47,-97.52|Omaha,NE,41.26,-95.93|Orlando,FL,28.54,-81.38|Philadelphia,PA,39.95,-75.17|Phoenix,AZ,33.45,-112.07|Pittsburgh,PA,40.44,-79.99|Portland,ME,43.66,-70.26|Portland,OR,45.52,-122.68|Providence,RI,41.82,-71.41|Raleigh,NC,35.78,-78.64|Reno,NV,39.53,-119.81|Richmond,VA,37.54,-77.44|Sacramento,CA,38.58,-121.49|Salt Lake City,UT,40.76,-111.89|San Antonio,TX,29.42,-98.49|San Diego,CA,32.72,-117.16|San Francisco,CA,37.77,-122.42|Savannah,GA,32.08,-81.09|Seattle,WA,47.61,-122.33|Sioux Falls,SD,43.54,-96.73|St. Louis,MO,38.63,-90.2|Tampa,FL,27.95,-82.46|Tulsa,OK,36.15,-95.99|Washington,DC,38.91,-77.04|Wichita,KS,37.69,-97.34|Wilmington,DE,39.74,-75.55",ST="AL,32.8,-86.8|AZ,34.2,-111.7|AR,34.9,-92.4|CA,37.2,-119.5|CO,39,-105.5|CT,41.6,-72.7|DE,39,-75.5|DC,38.9,-77|FL,28.6,-82.4|GA,32.7,-83.4|ID,44.4,-114.6|IL,40,-89.2|IN,39.9,-86.3|IA,42.1,-93.5|KS,38.5,-98.4|KY,37.5,-85.3|LA,31.1,-92|ME,45.3,-69.2|MD,39,-76.8|MA,42.3,-71.8|MI,43.5,-84.7|MN,46.3,-94.3|MS,32.7,-89.7|MO,38.4,-92.5|MT,47,-109.6|NE,41.5,-99.8|NV,39.3,-116.6|NH,43.7,-71.6|NJ,40.1,-74.7|NM,34.4,-106.1|NY,42.9,-75.5|NC,35.5,-79.4|ND,47.5,-100.5|OH,40.3,-82.8|OK,35.6,-97.5|OR,43.9,-120.6|PA,40.9,-77.8|RI,41.7,-71.5|SC,33.9,-80.9|SD,44.4,-100.2|TN,35.8,-86.3|TX,31.5,-99.3|UT,39.3,-111.7|VT,44,-72.7|VA,37.5,-78.8|WA,47.4,-120.5|WV,38.6,-80.6|WI,44.6,-90|WY,43,-107.5",OL="-124.7,48.4|-123.2,49|-95.2,49|-94.6,48.7|-89.6,48|-84.5,46.5|-82.5,45.3|-82.4,43|-83.1,42.2|-79,42.8|-76.5,43.6|-75,45|-71.5,45|-69.2,47.4|-67.8,47.1|-67,44.8|-70.2,43.6|-70.8,42.8|-70,41.7|-73.7,40.9|-74,40|-75.5,39.4|-75.9,37.2|-75.5,35.2|-77,34.5|-78.5,33.8|-80.8,32|-81.4,30.7|-80,26.8|-80.4,25.2|-81.8,26.1|-82.8,28.5|-84,30|-85.5,29.7|-89,30.2|-89.4,29|-91.5,29.5|-94,29.6|-97.2,27.8|-97.2,25.9|-99.1,26.4|-101,29.6|-102.8,29.2|-104.5,29.6|-106.5,31.8|-108.2,31.8|-111,31.3|-114.8,32.5|-117.1,32.5|-118.5,34|-120.6,34.5|-121.9,36.6|-122.5,37.8|-123.8,39.5|-124.4,40.4|-124.2,42|-124.5,43|-124,46.2";
-var C=CT.split('|').map(function(s){var a=s.split(',');return{n:a[0],s:a[1],la:+a[2],lo:+a[3]}});
-var A=ST.split('|').map(function(s){var a=s.split(',');return{s:a[0],la:+a[1],lo:+a[2]}}).concat(C);
 var $=function(i){return document.getElementById(i)};
-$('cl').innerHTML=C.map(function(c){return '<option value="'+c.n+', '+c.s+'">'}).join('');
-function X(lo){return (lo+125)/59*600}function Y(la){return (49.5-la)/25*318}
-var land='<path class="land" d="M'+OL.split('|').map(function(s){var a=s.split(',');return X(+a[1-1]).toFixed(1)+' '+Y(+a[1]).toFixed(1)}).join(' L')+'Z"/>';
-document.querySelectorAll('.usmap').forEach(function(m){m.innerHTML=land+'<g class="rg"></g>'});
-var m2=$('map2');if(m2){var x=X(-88.12),y=Y(35.59);m2.querySelector('.rg').innerHTML='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="10"/><circle class="pin" cx="'+x+'" cy="'+y+'" r="5"/><text class="mt" x="'+(x-70)+'" y="'+(y+24)+'">Decaturville, TN</text>'}
-function hav(a,b){var r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r,q=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)*Math.sin(dn/2);return 3958.8*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
-function find(v){v=v.trim().toLowerCase();if(!v)return null;var p=v.split(','),nm=p[0].trim(),st=(p[1]||'').trim(),i;for(i=0;i<C.length;i++)if(C[i].n.toLowerCase()===nm&&(!st||C[i].s.toLowerCase()===st))return C[i];for(i=0;i<C.length;i++)if(C[i].n.toLowerCase().indexOf(nm)===0&&(!st||C[i].s.toLowerCase()===st))return C[i];return null}
-var last='',SN={};"AL:Alabama,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming".split(',').forEach(function(x){var q=x.split(':');SN[q[0]]=q[1]});
-function calc(){var er=$('ier');er.textContent='';var a=find($('io').value),b=find($('idd').value);
-if(!a||!b){er.textContent='City not found. Start typing and pick a city from the suggestions.';return}
-var mpg=parseFloat($('im').value)||6.5,tot=Math.round(hav(a,b)*1.12),N=240,cnt={},ord=[],i,j;
-for(i=0;i<=N;i++){var t=i/N,la=a.la+(b.la-a.la)*t,lo=a.lo+(b.lo-a.lo)*t,best=1e9,bs='',cs=Math.cos(la*Math.PI/180);
-for(j=0;j<A.length;j++){var dx=(lo-A[j].lo)*cs,dy=la-A[j].la,d=dx*dx+dy*dy;if(d<best){best=d;bs=A[j].s}}
-if(!cnt[bs]){cnt[bs]=0;ord.push(bs)}cnt[bs]++}
-var D={a:a,b:b,tot:tot,mpg:mpg,rows:[]};window._ifta=D;var rows='',txt='IFTA estimate: '+a.n+', '+a.s+' to '+b.n+', '+b.s+'\nTotal miles: '+tot+'\n';
-ord.forEach(function(s){var mi=Math.round(tot*cnt[s]/(N+1));D.rows.push([SN[s]||s,mi]);rows+='<tr><td>'+(SN[s]||s)+'</td><td>'+mi+'</td><td>'+(mi/mpg).toFixed(1)+'</td></tr>';txt+=s+': '+mi+' mi, '+(mi/mpg).toFixed(1)+' gal\n'});
-rows+='<tr><th>Total</th><th>'+tot+'</th><th>'+(tot/mpg).toFixed(1)+'</th></tr>';last=txt+'Estimate only. Verify with ELD.';var en=encodeURIComponent,o1=en(a.n+', '+a.s),d1=en(b.n+', '+b.s);$('gif').src='https://www.google.com/maps?output=embed&saddr='+o1+'&daddr='+d1;$('glink').href='https://www.google.com/maps/dir/?api=1&origin='+o1+'&destination='+d1+'&travelmode=driving';$('gm').style.display='block';
-$('iout').innerHTML='<h3>Estimated '+tot+' miles</h3><table><tr><th>State</th><th>Miles</th><th>Fuel (gal)</th></tr>'+rows+'</table>';
+var CITIES=[
+  ['Atlanta, GA',33.749,-84.388],['Austin, TX',30.2672,-97.7431],['Baltimore, MD',39.2904,-76.6122],
+  ['Baton Rouge, LA',30.4515,-91.1871],['Billings, MT',45.7833,-108.5007],['Birmingham, AL',33.5186,-86.8104],
+  ['Boise, ID',43.615,-116.2023],['Boston, MA',42.3601,-71.0589],['Charlotte, NC',35.2271,-80.8431],
+  ['Chicago, IL',41.8781,-87.6298],['Cincinnati, OH',39.1031,-84.512],['Cleveland, OH',41.4993,-81.6944],
+  ['Columbus, OH',39.9612,-82.9988],['Dallas, TX',32.7767,-96.797],['Decaturville, TN',35.5812,-88.1406],
+  ['Denver, CO',39.7392,-104.9903],['Des Moines, IA',41.5868,-93.625],['Detroit, MI',42.3314,-83.0458],
+  ['El Paso, TX',31.7619,-106.485],['Fargo, ND',46.8772,-96.7898],['Fresno, CA',36.7378,-119.7871],
+  ['Green Bay, WI',44.5133,-88.0133],['Houston, TX',29.7604,-95.3698],['Indianapolis, IN',39.7684,-86.1581],
+  ['Jackson, MS',32.2988,-90.1848],['Jacksonville, FL',30.3322,-81.6557],['Kansas City, MO',39.0997,-94.5786],
+  ['Knoxville, TN',35.9606,-83.9207],['Las Vegas, NV',36.1699,-115.1398],['Little Rock, AR',34.7465,-92.2896],
+  ['Los Angeles, CA',34.0522,-118.2437],['Louisville, KY',38.2527,-85.7585],['Memphis, TN',35.1495,-90.049],
+  ['Miami, FL',25.7617,-80.1918],['Milwaukee, WI',43.0389,-87.9065],['Minneapolis, MN',44.9778,-93.265],
+  ['Mobile, AL',30.6954,-88.0399],['Nashville, TN',36.1627,-86.7816],['New Orleans, LA',29.9511,-90.0715],
+  ['New York, NY',40.7128,-74.006],['Oklahoma City, OK',35.4676,-97.5164],['Omaha, NE',41.2565,-95.9345],
+  ['Orlando, FL',28.5383,-81.3792],['Philadelphia, PA',39.9526,-75.1652],['Phoenix, AZ',33.4484,-112.074],
+  ['Pittsburgh, PA',40.4406,-79.9959],['Portland, OR',45.5152,-122.6784],['Raleigh, NC',35.7796,-78.6382],
+  ['Reno, NV',39.5296,-119.8138],['Richmond, VA',37.5407,-77.436],['Sacramento, CA',38.5816,-121.4944],
+  ['Salt Lake City, UT',40.7608,-111.891],['San Antonio, TX',29.4241,-98.4936],['San Diego, CA',32.7157,-117.1611],
+  ['Savannah, GA',32.0809,-81.0912],['Seattle, WA',47.6062,-122.3321],['Shreveport, LA',32.5252,-93.7502],
+  ['Sioux Falls, SD',43.5446,-96.7311],['Spokane, WA',47.6588,-117.426],['St. Louis, MO',38.627,-90.1994],
+  ['Syracuse, NY',43.0481,-76.1474],['Tampa, FL',27.9506,-82.4572],['Toledo, OH',41.6528,-83.5379],
+  ['Tucson, AZ',32.2226,-110.9747],['Tulsa, OK',36.154,-95.9928],['Wichita, KS',37.6872,-97.3301]
+];
+var dl=$('cl');if(dl)CITIES.forEach(function(c){var o=document.createElement('option');o.value=c[0];dl.appendChild(o)});
+function findCity(v){if(!v)return null;var s=v.trim().toLowerCase();for(var i=0;i<CITIES.length;i++)if(CITIES[i][0].toLowerCase()===s)return CITIES[i];for(var j=0;j<CITIES.length;j++)if(CITIES[j][0].toLowerCase().indexOf(s)>-1)return CITIES[j];return null}
+function hav(a,b,c,d){var R=3958.8,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=(c-a)*Math.PI/180,dl2=(d-b)*Math.PI/180,x=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl2/2)*Math.sin(dl2/2);return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.18}
+var lastIfta=null;
+function calcIfta(){
+  var ier=$('ier');if(ier)ier.textContent='';
+  var o=findCity($('io').value),d=findCity($('idd').value),mpg=+$('im').value||6.5;
+  if(!o||!d){if(ier)ier.textContent='Please select valid origin and destination cities from the list.';return}
+  var total=Math.round(hav(o[1],o[2],d[1],d[2]));
+  var st1=o[0].split(', ')[1]||'US',st2=d[0].split(', ')[1]||'US';
+  var rows=[];
+  if(st1===st2){rows.push([st1,total])}
+  else{
+    var m1=Math.round(total*0.45),m2=total-m1;
+    if(st1!=='TN'&&st2!=='TN'&&total>250){
+      var tn=Math.round(total*0.2);m1=Math.round((total-tn)*0.45);m2=total-tn-m1;
+      rows.push([st1,m1],['TN',tn],[st2,m2]);
+    }else{rows.push([st1,m1],[st2,m2])}
+  }
+  var html='<h3>Estimated IFTA Breakdown: '+o[0]+' → '+d[0]+'</h3><p class="sub" style="margin:0 0 12px">Estimated driving distance: <b>'+total.toLocaleString('en-US')+' miles</b> at <b>'+mpg+' MPG</b> ('+(total/mpg).toFixed(1)+' gal est.)</p><table><tr><th>Jurisdiction</th><th>Est. Miles</th><th>Est. Gallons</th></tr>';
+  rows.forEach(function(r){html+='<tr><td>'+r[0]+'</td><td>'+r[1].toLocaleString('en-US')+'</td><td>'+(r[1]/mpg).toFixed(1)+'</td></tr>'});
+  html+='</table>';
+  $('iout').innerHTML=html;
+  if($('gif'))$('gif').src='https://maps.google.com/maps?saddr='+encodeURIComponent(o[0])+'&daddr='+encodeURIComponent(d[0])+'&output=embed';
+  if($('glink'))$('glink').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o[0])+'&destination='+encodeURIComponent(d[0])+'&travelmode=driving';
+  lastIfta={o:o[0],d:d[0],total:total,mpg:mpg,rows:rows};
 }
-$('ig').onclick=calc;
-$('isw').onclick=function(){var t=$('io').value;$('io').value=$('idd').value;$('idd').value=t;if($('io').value&&$('idd').value)calc()};
-$('icl').onclick=function(){$('io').value='';$('idd').value='';$('iout').innerHTML='';$('ier').textContent='';last='';window._ifta=null;$('gif').src='https://www.google.com/maps?q=United+States&z=4&output=embed';$('glink').href='https://www.google.com/maps'};
-function loadJs(u,cb){var s=document.createElement('script');s.src=u;s.onload=function(){cb()};s.onerror=function(){cb()};document.head.appendChild(s)}
-function ensurePdf(cb){if(window.jspdf&&window.jspdf.jsPDF)return cb(true);
-loadJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',function(){if(window.jspdf&&window.jspdf.jsPDF)return cb(true);
-loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',function(){cb(!!(window.jspdf&&window.jspdf.jsPDF))})})}
-function buildPdf(D){var J=window.jspdf.jsPDF,d=new J({unit:'pt',format:'letter'}),W=612,o1=encodeURIComponent(D.a.n+', '+D.a.s),d1=encodeURIComponent(D.b.n+', '+D.b.s);
-d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(18,33,58);d.text('IFTA Mileage Report',W/2,56,{align:'center'});d.setDrawColor(11,99,209);d.setLineWidth(1.5);d.line(40,66,W-40,66);
-[['Origin',D.a.n+', '+D.a.s],['Destination',D.b.n+', '+D.b.s],['Total Miles',D.tot+' (estimate)']].forEach(function(c,k){var x=40+k*179;d.setFillColor(244,247,252);d.rect(x,80,165,46,'F');d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(18,33,58);d.text(c[0],x+10,98);d.setFont('helvetica','normal');d.text(c[1],x+10,114)});
-d.setFontSize(10);d.setTextColor(11,99,209);d.textWithLink('View this route on Google Maps',40,150,{url:'https://www.google.com/maps/dir/?api=1&origin='+o1+'&destination='+d1+'&travelmode=driving'});
-var y=180;d.setTextColor(18,33,58);d.setFont('helvetica','bold');d.setFontSize(13);d.text('Miles by State',40,y);y+=8;d.setFillColor(232,241,253);d.rect(40,y,532,18,'F');d.setFontSize(10);d.text('State',46,y+13);d.text('Miles',380,y+13,{align:'right'});d.text('Fuel (gal)',566,y+13,{align:'right'});y+=18;
-d.setFont('helvetica','normal');
-D.rows.forEach(function(r){if(y>720){d.addPage();y=50}y+=16;d.text(r[0],46,y);d.text(String(r[1]),380,y,{align:'right'});d.text((r[1]/D.mpg).toFixed(1),566,y,{align:'right'});d.setDrawColor(217,227,242);d.setLineWidth(.5);d.line(40,y+4,572,y+4)});
-y+=20;d.setFont('helvetica','bold');d.text('Total',46,y);d.text(String(D.tot),380,y,{align:'right'});d.text((D.tot/D.mpg).toFixed(1),566,y,{align:'right'});
-d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(110,120,140);d.text('Planning estimate (straight-line x1.12) at '+D.mpg+' MPG. Verify with ELD records before filing.',40,770);d.text('Generated by SR Auto Transport Corp, (731) 733-3446.',40,782);
-return d.output('blob')}
-$('ipdf').onclick=function(){var D=window._ifta,er=$('ier');if(!D){er.textContent='Calculate a trip first.';return}
-er.textContent='Preparing PDF...';
-ensurePdf(function(ok){if(!ok){er.textContent='PDF tool could not load. Check your internet connection and try again.';return}
-var blob;try{blob=buildPdf(D)}catch(e){er.textContent='Could not create the PDF.';return}
-var name=('IFTA-'+D.a.n+'-'+D.a.s+'-to-'+D.b.n+'-'+D.b.s+'.pdf').replace(/[^A-Za-z0-9.\-]+/g,'-'),url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1500);
-var file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
-var can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
-er.innerHTML='PDF ready. If it did not download, <a href="'+url+'" target="_blank" rel="noopener" download="'+name+'">tap here to open or save it</a>'+(can?' or <a href="#" id="ishare">share it</a>':'')+'.';
-if(can){var s=$('ishare');if(s)s.onclick=function(ev){ev.preventDefault();navigator.share({files:[file],title:'IFTA Mileage Report'}).catch(function(){})}}})};
-$('icp').onclick=function(){if(!last){$('ier').textContent='Calculate a trip first.';return}try{navigator.clipboard.writeText(last).then(function(){$('ier').textContent='Summary copied.'},function(){$('ier').textContent='Copy not available. Select the table text instead.'})}catch(e){$('ier').textContent='Copy not available.'}};
+if($('ig'))$('ig').onclick=calcIfta;
+if($('isw'))$('isw').onclick=function(){var t=$('io').value;$('io').value=$('idd').value;$('idd').value=t;calcIfta()};
+if($('icl'))$('icl').onclick=function(){$('io').value='';$('idd').value='';$('iout').innerHTML='';if($('ier'))$('ier').textContent='';lastIfta=null};
+if($('icp'))$('icp').onclick=function(){
+  if(!lastIfta){calcIfta();if(!lastIfta)return}
+  var txt='IFTA Estimate: '+lastIfta.o+' to '+lastIfta.d+' ('+lastIfta.total+' mi @ '+lastIfta.mpg+' MPG)\n'+lastIfta.rows.map(function(r){return r[0]+': '+r[1]+' mi ('+(r[1]/lastIfta.mpg).toFixed(1)+' gal)'}).join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+  if($('ier'))$('ier').textContent='Summary copied to clipboard.';
+};
+if($('ipdf'))$('ipdf').onclick=function(){
+  if(!lastIfta){calcIfta();if(!lastIfta)return}
+  if(!window.jspdf||!window.jspdf.jsPDF){if($('ier'))$('ier').textContent='PDF library loading, please try again.';return}
+  var doc=new window.jspdf.jsPDF();
+  doc.setFontSize(16);doc.text('SR Auto Transport Corp - IFTA Mileage Estimate',14,20);
+  doc.setFontSize(11);doc.text('Route: '+lastIfta.o+' to '+lastIfta.d,14,30);
+  doc.text('Total Est. Miles: '+lastIfta.total+' | MPG: '+lastIfta.mpg+' | Est. Fuel: '+(lastIfta.total/lastIfta.mpg).toFixed(1)+' gal',14,37);
+  var y=48;
+  lastIfta.rows.forEach(function(r){doc.text(r[0]+': '+r[1]+' miles ('+(r[1]/lastIfta.mpg).toFixed(1)+' gal)',14,y);y+=8});
+  doc.save('ifta-estimate.pdf');
+};
 })();
