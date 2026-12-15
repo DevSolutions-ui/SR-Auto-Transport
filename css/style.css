@@ -173,3 +173,66 @@ footer.ft .ver span{background:rgba(255,255,255,.07);border-color:rgba(125,183,2
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ===== Highway redesign: Overpass (from US road-sign lettering) + safety amber ===== */
+:root{--navy:#0c1b33;--blue:#1257b8;--amber:#ffb400;--bg:#f3f5f8;--sky:#e7ecf3;--hd:#0c1b33}
+:root[data-theme="dark"]{--bg:#0a111e;--sky:#111c30;--card:#152238;--blue:#5aa2ff;--hd:#fff}
+body,.btn,.fm input,.fm select,.fm textarea,input,textarea{font-family:Overpass,system-ui,sans-serif}
+h1,h2,h3,.brand,.marq,.stats b,.big,footer.ft h4{font-family:Overpass,system-ui,sans-serif!important;letter-spacing:-.02em}
+h1,h2{font-weight:900;text-wrap:balance}
+h3,.card h3{font-weight:800;font-size:20px;line-height:1.2}
+.brand{font-weight:900;font-size:clamp(16px,2vw,19px)}
+nav{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px)}
+nav .links a{border-color:transparent;border-radius:6px}
+nav .links a.on{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 -3px var(--amber)}
+.btn{background:var(--amber);color:#0c1b33;font-weight:800;position:relative;overflow:hidden;box-shadow:none}
+.btn:hover{background:#ffc63d}
+.btn.sm{color:#0c1b33!important}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+.btn.o{background:transparent;color:var(--blue)}
+.btn.ghost{background:transparent;color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{min-height:clamp(520px,82vh,760px);background:#0c1b33}
+.hero h1{font-size:clamp(40px,6.4vw,82px);line-height:1;animation:rise .9s ease both}
+.hero .txt{max-width:760px}
+.type{color:var(--amber)}
+.hero-badge{border-radius:6px;border-color:var(--amber)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:repeating-linear-gradient(90deg,var(--amber) 0 44px,transparent 44px 76px) #0c1b33;animation:road 1.2s linear infinite}
+@keyframes road{to{background-position:-76px 0}}
+@keyframes rise{from{opacity:0;filter:blur(10px);transform:translateY(24px)}}
+.marq{background:var(--amber);color:#0c1b33;font-size:15px;font-weight:800;letter-spacing:0}
+.marq div{animation:road2 40s linear infinite}
+@keyframes road2{to{transform:translateX(-25%)}}
+.card{background:var(--card);border-left-width:1px;border-radius:12px;box-shadow:none;--x:-300px;--y:-300px}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x) var(--y),rgba(255,180,0,.16),transparent 70%)}
+.card:hover{border-color:var(--amber)}
+.ico{background:var(--navy);border-radius:8px}
+.ico svg{stroke:var(--amber)}
+.stats{background:var(--navy);color:#fff}
+.stats>div{background:transparent;border:0;border-top:4px solid var(--amber);border-radius:0;box-shadow:none}
+.stats b{color:#fff;font-weight:900}
+.pgh{background:var(--navy);border-bottom:8px solid var(--amber)}
+.ctab{background:var(--navy);color:#fff}
+.ctab h2{color:#fff}
+.ctab .btn.ghost{color:#fff;border-color:#fff}
+
+/* logo */
+.brand .logo{flex:none;filter:drop-shadow(0 2px 4px rgba(10,42,94,.25))}
+.brand .bt{display:flex;flex-direction:column;line-height:1;min-width:0}
+.brand .bt b{font:900 clamp(19px,2.4vw,24px) Overpass,'Barlow Condensed',Impact,sans-serif;letter-spacing:.5px;color:var(--hd)}
+.brand .bt i{font:700 10px Overpass,sans-serif;font-style:normal;letter-spacing:3.2px;color:var(--blue);margin-top:3px;white-space:nowrap}
+.ft .brand .bt b{color:#fff}.ft .brand .bt i{color:#7db7ff}
+/* rate checker */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:600 15px Overpass,system-ui,sans-serif;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.fm .chk{display:flex;align-items:center;gap:10px;font-weight:600}
+.fm .chk input{width:20px;height:20px;padding:0;flex:none}
+.fm .chk small{font-weight:400;color:var(--mute)}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#eout table th{width:48%}#eout table td{text-align:right}
+#eg:disabled{opacity:.7;cursor:wait}
