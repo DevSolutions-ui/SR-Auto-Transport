@@ -24,6 +24,7 @@ var CITIES=[
   ['Syracuse, NY',43.0481,-76.1474],['Tampa, FL',27.9506,-82.4572],['Toledo, OH',41.6528,-83.5379],
   ['Tucson, AZ',32.2226,-110.9747],['Tulsa, OK',36.154,-95.9928],['Wichita, KS',37.6872,-97.3301]
 ];
+window.SR_CITIES=CITIES;
 var dl=$('cl');if(dl)CITIES.forEach(function(c){var o=document.createElement('option');o.value=c[0];dl.appendChild(o)});
 function findCity(v){if(!v)return null;var s=v.trim().toLowerCase();for(var i=0;i<CITIES.length;i++)if(CITIES[i][0].toLowerCase()===s)return CITIES[i];for(var j=0;j<CITIES.length;j++)if(CITIES[j][0].toLowerCase().indexOf(s)>-1)return CITIES[j];return null}
 function hav(a,b,c,d){var R=3958.8,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=(c-a)*Math.PI/180,dl2=(d-b)*Math.PI/180,x=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl2/2)*Math.sin(dl2/2);return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.18}
